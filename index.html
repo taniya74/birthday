@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Softy 🫶</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5f9 50%, #fef0f5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 600px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 40px rgba(255, 182, 193, 0.3);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #ff69b4;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 105, 180, 0.5); }
+            to { text-shadow: 0 0 30px rgba(255, 105, 180, 0.8), 0 0 40px rgba(255, 105, 180, 0.4); }
+        }
+
+        .message {
+            font-size: 1.5em;
+            color: #d63384;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .question {
+            font-size: 2em;
+            color: #ff1493;
+            margin-bottom: 50px;
+            font-weight: 400;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(45deg, #ff9999, #ffc1cc);
+            color: #333;
+            transition: all 0.1s ease;
+        }
+
+        .btn-no:hover {
+            transform: translate(calc(20px * var(--dir-x, 1)), calc(20px * var(--dir-y, 1))) rotate(10deg) scale(1.1);
+        }
+
+        .success-message {
+            display: none;
+            font-size: 1.8em;
+            color: #ff69b4;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            animation: bounceIn 0.8s ease-out;
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff69b4;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2em; }
+            .question { font-size: 1.6em; }
+            .message { font-size: 1.2em; }
+            .buttons { flex-direction: column; align-items: center; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1>Happy Birthday Softyyy 🫶</h1>
+        <div class="message">seen the most beautiful 6 months with you and lucky that i never gave up on you ..</div>
+        <div class="question">Are you happy with me?</div>
+        
+        <div class="buttons">
+            <button class="btn btn-yes" onclick="showSuccess()">Yes 🥰</button>
+            <button class="btn btn-no" id="noBtn">No 😢</button>
+        </div>
+        
+        <div class="success-message" id="successMsg">
+            Yayyyyy I knew you are happy with me ...you are the sweetestttt person i met sacchiii..you deserve all the good...adore you soooo muchhh 🫶
+        </div>
+    </div>
+
+    <script>
+        // Moving "No" button functionality
+        const noBtn = document.getElementById('noBtn');
+        let isMoving = false;
+
+        noBtn.addEventListener('mouseenter', function(e) {
+            if (isMoving) return;
+            
+            isMoving = true;
+            const rect = noBtn.getBoundingClientRect();
+            const containerRect = noBtn.parentElement.getBoundingClientRect();
+            
+            // Calculate direction away from cursor
+            const dirX = e.clientX > rect.left + rect.width / 2 ? -1 : 1;
+            const dirY = e.clientY > rect.top + rect.height / 2 ? -1 : 1;
+            
+            noBtn.style.setProperty('--dir-x', dirX);
+            noBtn.style.setProperty('--dir-y', dirY);
+            
+            // Move to random position within container bounds
+            const maxX = containerRect.width - rect.width - 20;
+            const maxY = containerRect.height - rect.height - 20;
+            
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            noBtn.style.transform = `translate(${newX}px, ${newY}px) rotate(${Math.random() * 20 - 10}deg) scale(1.1)`;
+            
+            setTimeout(() => {
+                isMoving = false;
+            }, 100);
+        });
+
+        // Success message
+        function showSuccess() {
+            document.querySelector('.buttons').style.display = 'none';
+            document.querySelector('.question').style.display = 'none';
+            document.getElementById('successMsg').style.display = 'block';
+            createHearts();
+        }
+
+        // Floating hearts animation
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '🫶';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 6000);
+                }, i * 200);
+            }
+        }
+
+        // Prevent "No" button from being clicked
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        });
+    </script>
+</body>
+</html>
